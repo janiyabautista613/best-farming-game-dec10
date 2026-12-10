@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunnybrook Acres — a cozy farming game</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <span class="brand-mark">🌻</span>
+      <div>
+        <h1>Sunnybrook Acres</h1>
+        <p class="tagline">Till · Plant · Water · Harvest · Repeat</p>
+      </div>
+    </div>
+    <div class="top-stats">
+      <div class="stat" id="stat-day" title="Day and season">📅 <span id="day-label">Day 1 · Spring</span></div>
+      <div class="stat" id="stat-weather" title="Today's weather">☀️ <span id="weather-label">Sunny</span></div>
+      <div class="stat coins" title="Coins">🪙 <span id="coins-label">120</span>g</div>
+      <div class="stat goal" title="Harvest Festival goal">🏆 <span id="goal-label">0 / 1000g</span></div>
+    </div>
+    <div class="top-buttons">
+      <button id="btn-shop" class="btn">🛒 Shop <kbd>B</kbd></button>
+      <button id="btn-sleep" class="btn btn-sleep">🌙 End Day <kbd>E</kbd></button>
+      <button id="btn-sound" class="btn btn-icon" title="Sound on/off">🔊</button>
+      <button id="btn-help" class="btn btn-icon" title="How to play">?</button>
+    </div>
+  </header>
+
+  <main id="stage">
+    <div id="canvas-wrap">
+      <canvas id="game" width="1024" height="640"></canvas>
+      <div id="toast"></div>
+      <div id="day-banner" class="hidden"></div>
+    </div>
+    <aside id="side">
+      <section class="panel" id="tools-panel">
+        <h2>Tools <span class="hint">keys 1–4</span></h2>
+        <div id="tool-list"></div>
+        <h2>Seeds <span class="hint">Q / E to cycle</span></h2>
+        <div id="seed-list"></div>
+      </section>
+      <section class="panel" id="quests-panel">
+        <h2>📋 Market Orders</h2>
+        <div id="quest-list"></div>
+        <p class="panel-note">Fill orders before the season ends for bonus coins.</p>
+      </section>
+      <section class="panel" id="tips-panel">
+        <h2>🌱 Farmer's Notes</h2>
+        <ul id="tips-list">
+          <li>Hoe a tile, plant a seed, water it — crops grow overnight when watered.</li>
+          <li>Rain waters your fields for free.</li>
+          <li>Chickens lay an egg each morning if fed the day before.</li>
+          <li>Some crops only grow in certain seasons — check the shop.</li>
+        </ul>
+      </section>
+    </aside>
+  </main>
+
+  <footer id="inventory">
+    <div class="inv-group">
+      <span class="inv-title">🎒 Inventory</span>
+      <div id="inv-seeds" class="inv-row"></div>
+    </div>
+    <div class="inv-group">
+      <span class="inv-title">🧺 Harvest</span>
+      <div id="inv-harvest" class="inv-row"></div>
+    </div>
+    <div class="inv-group">
+      <span class="inv-title">🐔 Farm</span>
+      <div id="inv-farm" class="inv-row"></div>
+    </div>
+    <div class="inv-group right">
+      <span class="inv-title">⏰ Clock</span>
+      <div id="clock-label" class="clock">☀️ Morning</div>
+    </div>
+  </footer>
+</div>
+
+<div id="shop-modal" class="modal hidden">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2>🛒 Sunnybrook Market</h2>
+      <button id="btn-close-shop" class="btn btn-icon">✕</button>
+    </div>
+    <p class="modal-sub">Seeds, animals and upgrades — prices in gold. Click to buy.</p>
+    <div id="shop-list"></div>
+  </div>
+</div>
+
+<div id="summary-modal" class="modal hidden">
+  <div class="modal-card">
+    <div class="modal-head"><h2 id="summary-title">🌙 Night Falls</h2></div>
+    <div id="summary-body"></div>
+    <button id="btn-next-day" class="btn btn-big">☀️ Start Day <span id="summary-next-day"></span></button>
+  </div>
+</div>
+
+<div id="help-modal" class="modal hidden">
+  <div class="modal-card">
+    <div class="modal-head"><h2>🌻 How to Play</h2><button id="btn-close-help" class="btn btn-icon">✕</button></div>
+    <div class="help-body">
+      <p><b>Move</b> with WASD or arrow keys. <b>Use a tool</b> by clicking a tile (or pressing Space on the tile you face).</p>
+      <p><b>1</b> Hoe — till grass into soil &nbsp; <b>2</b> Seeds — plant the selected seed &nbsp; <b>3</b> Watering can &nbsp; <b>4</b> Hands — harvest ripe crops</p>
+      <p><b>Q / E</b> cycle seed pouch. <b>B</b> shop, <b>E</b> end the day, <b>M</b> mute.</p>
+      <p>Crops grow overnight <i>only if watered</i>. Rain waters for free. Each crop has its own seasons and grow time — slow crops pay much more.</p>
+      <p>Feed chickens (click them) and they lay eggs each morning. Fill Market Orders for bonus gold. Reach <b>1000g</b> earned to win the Harvest Festival!</p>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
