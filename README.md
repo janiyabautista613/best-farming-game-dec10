@@ -6,6 +6,8 @@
 
 A cozy, complete farming game for the [make.fun best farming game bounty](https://make.fun/competitions/best-farming-game-20261210-0800). Runs offline in a desktop browser from static files — no network, no build step.
 
+Bounty page: https://make.fun/bounty/best-farming-game-20261210-0800
+
 ## How to play
 
 Open `game/index.html` from any static server (or run `node serve.ts` and visit http://localhost:8080).
